@@ -51,6 +51,9 @@ COPY mvp/ /app/mvp/
 # harness is fetched straight from upstream. They're self-contained (no COPY), so the build
 # context is just this directory.
 COPY deploy/pod/harness-*.Dockerfile /app/harness/
+# realm-audio CLI (aeon-arena-v3-realms): talks to the persistent ACE Music V1 Flash service at REALM_AUDIO_URL.
+COPY services/realm-audio/realm_audio_cli.py /usr/local/bin/realm-audio
+RUN chmod +x /usr/local/bin/realm-audio
 
 WORKDIR /app/mvp
 

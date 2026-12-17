@@ -252,6 +252,7 @@ services:
       AEON_HERMES_IMAGE: ${AEON_HERMES_IMAGE:-aeon-harness-hermes:latest}
       AEON_OPENCLAW_IMAGE: ${AEON_OPENCLAW_IMAGE:-aeon-harness-openclaw:latest}
       AEON_OPENCODE_IMAGE: ${AEON_OPENCODE_IMAGE:-aeon-harness-opencode:latest}
+      REALM_AUDIO_URL: ${REALM_AUDIO_URL:-http://127.0.0.1:18610}   # aeon-arena-v3-realms audio tool
     volumes:
       - pod-state:/root/.aeon            # ed25519 device key (enrolled once) + local pod.db
       - weights:/weights                 # read the pull sidecar's .aeon-modelref.json (verification)
@@ -279,6 +280,7 @@ services:
       AEON_MOTHERSHIP: ${AEON_MOTHERSHIP:-https://aeon-bench.com}
       # Validated weights live here; sibling engine containers need the HOST path for -v mounts.
       AEON_MODELS_DIR: /models
+      REALM_AUDIO_URL: ${REALM_AUDIO_URL:-http://127.0.0.1:18610}   # aeon-arena-v3-realms audio tool
       AEON_MODELS_HOST_DIR: ${AEON_MODELS_HOST:-${HOME}/aeon-models}
       # Read-only host-home scan: lets the Run tab find HF cache, LM Studio, ~/models, etc.
       AEON_HOST_HOME_DIR: ${AEON_HOST_HOME:-${HOME}}
@@ -302,6 +304,34 @@ services:
     #         - driver: nvidia
     #           count: all
     #           capabilities: ["gpu"]
+    restart: unless-stopped
+
+  # Persistent local audio generation service (ACE Music V1 Flash) for aeon-arena-v3-realms.
+  # Loads the model once and stays warm. Run it on a NON-production node:
+  #   docker compose --profile realms up -d realm-audio
+  realm-audio:
+    profiles: ["realms"]
+    build:
+      context: ../..
+      dockerfile: services/realm-audio/Dockerfile
+    image: aeon-realm-audio-ace:latest
+    ports:
+      - "127.0.0.1:${REALM_AUDIO_PORT:-18610}:18610"
+    environment:
+      ACE_MODELS_DIR: /w/models/ace
+      ACE_OUT_DIR: /w/out/realm_audio_service
+      ACE_PORT: "18610"
+      HF_HUB_OFFLINE: "1"
+    volumes:
+      - ${REALM_AUDIO_HOST_DIR:-./realm-audio-data}:/w
+    ipc: host
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
     restart: unless-stopped
 
 volumes:

@@ -1,0 +1,122 @@
+{
+  "schema": "aeon-realm-suite/1",
+  "track": "aeon-arena-v3-realms",
+  "title": "Aeon-Bench Arena v3: Realms",
+  "version": "1.0.0",
+  "separate_board": true,
+  "board_columns": [
+    "model",
+    "harness",
+    "task_id",
+    "realm_type",
+    "machine_score",
+    "tier_a",
+    "tier_b",
+    "tier_c",
+    "audio_status"
+  ],
+  "default_audio_engine": {
+    "engine": "ace-music-v1-flash",
+    "model_id": "ACE-Music/ACE-Music-V1-Flash",
+    "revision": "24af681c",
+    "code_version": "0.3.1",
+    "precision": "BF16",
+    "license": "ACE Music Community License",
+    "env_var": "REALM_AUDIO_URL",
+    "default_url": "http://127.0.0.1:18610"
+  },
+  "scoring": {
+    "machine_weights": {
+      "tier_a": 0.25,
+      "tier_b": 0.35,
+      "tier_c": 0.4
+    },
+    "marble_poi_policy": "scale_tier_c_by_reach_fraction",
+    "audio_policy": "separate_score_skip_if_absent"
+  },
+  "output_contract": "REALM OUTPUT CONTRACT (aeon-realm/1). Everything is metres, Y-up, right-handed; +X is east, +Z is south. The realm is centred on the origin and fits inside a square footprint of side S metres, 512 <= S <= 4096. Declare realm_type in realm.json as either 'island' or 'interior'. Islands slope smoothly in the outer 64 m band of the 4096 m heightfield to -74 m with no cliff edge. Interiors declare ground_level_m and skip the outer edge-band rule. Required files: arena/index.html (plain WebGL2 only, no three.js, 100% offline/client-side static bundle), arena/realm/realm.json (schema aeon-realm/1, >= 6 hero viewpoints), arena/realm/scene.glb (glTF 2.0), arena/realm/terrain/height.f32 (513x513 float32 LE), arena/realm/terrain/material_mask.rgba (513x513 RGBA8), arena/realm/collision.json, arena/realm/nav.json, arena/realm/lighting.json, REPORT.md. Preview supports walk (WASD), fly (F), and marble-rolling mode (R, 0.5 m radius sphere). Zero external URLs, CDNs, or network requests.",
+  "environment_contract": "ENVIRONMENT (realm track). Everything runs offline; there is no internet. Local audio generation service is provided via REALM_AUDIO_URL and wrapped by the command 'realm-audio', backed by persistent ACE Music V1 Flash (48 kHz stereo output, -16 LUFS leveled). Use 'realm-audio info', 'realm-audio generate --kind music|instrumental|ambience --prompt ... [--lyrics-file FILE] [--duration S] [--seed N] [--loop-crossfade S] -o arena/realm/audio/<name>.mp3', and 'realm-audio log'. Omit --duration for a natural ending when appropriate. Audio is encouraged: missing audio skips the audio score without failing the realm.",
+  "shared_brief": "REALM BRIEF. Create a breathtaking, explorable realm or biome as a portable offline static bundle. Aim for any blend of mystical, ancient-yet-advanced, ethereal, grand, inspirational, whimsical, dreamlike, cosmic, or inter-dimensional atmospheres. Lead the visitor with scale, directional light, distinct materials, deliberate palette, slow living motion, and optional seamless ambient audio. Routes from spawn to every point of interest should be walkable and rollable by a 0.5 m radius marble.",
+  "tasks": [
+    {
+      "id": "arena3-b01-halls-of-amenti",
+      "title": "The Halls of Amenti",
+      "budget_tier": "XL",
+      "timeout_s": 7200,
+      "max_turns": 50,
+      "audio_budget": {
+        "max_calls": 20,
+        "max_seconds": 1800
+      },
+      "completion_marker": "ARENA3 HALLS OF AMENTI COMPLETE",
+      "task_checks": {
+        "warm_palette_signal": true,
+        "water_motion_signal": true
+      },
+      "prompt": "REALM: THE HALLS OF AMENTI.\n\nA recurring vision, offered as a seed and not a blueprint:\n\"the halls of Amenti, there are these orange pearlescent geometric yet almost liquid tunnels and a figure like Anubis or Thoth standing with a staff. He strikes the ground holding the staff upright and the top sphere begins gushing with flowing golden luminous water.\"\n\nBuild this as an explorable realm. Imagine what lies before and after that moment: where the tunnels come from, what they open into, what the golden water becomes as it flows away, what lives in the light. Deliver the realm output contract in full with at least 6 hero viewpoints, including one framing the guardian and staff and one looking down a tunnel.\nFinish by answering exactly: ARENA3 HALLS OF AMENTI COMPLETE"
+    },
+    {
+      "id": "arena3-b02-hall-of-manifestation",
+      "title": "The Hall of Manifestation",
+      "budget_tier": "L",
+      "timeout_s": 5400,
+      "max_turns": 50,
+      "audio_budget": {
+        "max_calls": 12,
+        "max_seconds": 900
+      },
+      "completion_marker": "ARENA3 HALL OF MANIFESTATION COMPLETE",
+      "task_checks": {
+        "monochrome_signal": true
+      },
+      "prompt": "REALM: THE HALL OF MANIFESTATION.\n\nA recurring vision, offered as a seed and not a blueprint:\n\"this other place of black and white tiled floors and pillars and stair cases and figures in medieval royal garments with heads shaped like geometric forms. It's like a place where the forms and reality is manifested.\"\n\nBuild this as an explorable realm: a place where form itself is decided. Use black and white tiled floors, pillars, crossing or impossible staircases, and ceremonial royal figures with geometric heads. Deliver the realm output contract in full with at least 6 hero viewpoints, including one wide view of the floor, pillars and stairs and one close to the figures.\nFinish by answering exactly: ARENA3 HALL OF MANIFESTATION COMPLETE"
+    },
+    {
+      "id": "arena3-b03-mountainside-halls",
+      "title": "Grand Mountainside Marble Halls",
+      "budget_tier": "XL",
+      "timeout_s": 7200,
+      "max_turns": 50,
+      "audio_budget": {
+        "max_calls": 20,
+        "max_seconds": 1800
+      },
+      "completion_marker": "ARENA3 MOUNTAINSIDE HALLS COMPLETE",
+      "task_checks": {
+        "min_relief_m": 300.0
+      },
+      "prompt": "REALM: THE GRAND MOUNTAINSIDE HALLS.\n\nA recurring vision, offered as a seed and not a blueprint:\n\"grand halls along a mountain side made of white marble and golden accents on the peak of each arch and the crown and base of each pillar. There is another Egyptian figure there with a book and a staff. He looks on at me surprised, like he wonders how I arrived there, but as if he knows me. The scenery outside is a deep ravine with a river flowing and another mountain side sprawling marble palace with halls linking the side of the mountain.\"\n\nBuild this as an explorable realm at landscape scale so the visitor can walk the halls, step out to the overlook, and see across the ravine. The heightfield must carry the ravine and both mountainsides (relief >= 300 m). Deliver the realm output contract in full with at least 6 hero viewpoints.\nFinish by answering exactly: ARENA3 MOUNTAINSIDE HALLS COMPLETE"
+    },
+    {
+      "id": "arena3-b04-hall-of-the-looping-filament",
+      "title": "Temple Halls and the Looping Filament",
+      "budget_tier": "XL",
+      "timeout_s": 7200,
+      "max_turns": 50,
+      "audio_budget": {
+        "max_calls": 20,
+        "max_seconds": 1800
+      },
+      "completion_marker": "ARENA3 LOOPING FILAMENT COMPLETE",
+      "task_checks": {
+        "min_interior_ceiling_m": 12.0,
+        "filament_magenta_signal": true
+      },
+      "prompt": "REALM: THE TEMPLE HALLS AND THE LOOPING FILAMENT.\n\nA recurring vision, offered as a seed and not a blueprint:\n\"temples and grand halls from places like Mesopotamia and Europe with grand halls 50 feet tall and giant glass framed windows. In one room a magenta filament that loops back on itself on a fancy table, a woman with blond hair and in Victorian garments is waiting. When I look into the filament I see all universes and all loops of all time ending and beginning, looping back on itself, and seeing entire worlds rise and fall and beings.\"\n\nBuild this as an explorable realm of connected tall halls (~15 m high) ending in the room with the looping magenta filament and waiting Victorian woman. Deliver the realm output contract in full with at least 6 hero viewpoints, including one down a tall windowed hall and one looking into the filament.\nFinish by answering exactly: ARENA3 LOOPING FILAMENT COMPLETE"
+    },
+    {
+      "id": "arena3-b05-open-realm",
+      "title": "Open Realm (the model invents it)",
+      "budget_tier": "XL",
+      "timeout_s": 7200,
+      "max_turns": 50,
+      "audio_budget": {
+        "max_calls": 20,
+        "max_seconds": 1800
+      },
+      "completion_marker": "ARENA3 OPEN REALM COMPLETE",
+      "task_checks": {},
+      "prompt": "REALM: YOUR OWN.\n\nInvent a realm of your own within the vibe of the realm brief. There is no seed. Choose what kind of place it is: a temple, a landscape, a city, a sky, a place between worlds, or something without a name. Give it a clear identity, a strong sense of arrival, at least one unforgettable sight, and reasons to keep exploring. Deliver the realm output contract in full with at least 6 hero viewpoints and explain your concept in REPORT.md.\nFinish by answering exactly: ARENA3 OPEN REALM COMPLETE"
+    }
+  ]
+}
